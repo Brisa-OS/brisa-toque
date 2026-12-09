@@ -1,0 +1,7 @@
+config BR2_PACKAGE_CALIBRA_TOQUE
+	bool "calibra-toque"
+	depends on BR2_PACKAGE_XORG7
+	select BR2_PACKAGE_XLIB_LIBX11
+	select BR2_PACKAGE_XAPP_XINPUT
+	help
+	  Calibrador de touchscreen para libinput (matriz afim, 4 alvos).

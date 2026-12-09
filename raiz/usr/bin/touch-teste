@@ -1,0 +1,41 @@
+#!/bin/sh
+# Testa cada firmware candidato do GSL1680: recarrega o driver silead e registra
+# por $SEG segundos os eventos de toque (min/max de X e Y, nº de eventos).
+# Resultado no LCD (tty1) e em /tmp/touch-teste.log.
+SEG="${SEG:-15}"
+DIR=/lib/firmware/silead
+LOG=/tmp/touch-teste.log
+OUT=/dev/tty1
+say() { echo "$*" | tee -a "$LOG" > "$OUT"; }
+: > "$LOG"
+# rootfs pode ser somente leitura: usa caminho alternativo de firmware em /tmp
+mkdir -p /tmp/fw/silead
+echo -n /tmp/fw > /sys/module/firmware_class/parameters/path
+clear > "$OUT" 2>/dev/null
+say "===== TESTE DO TOUCH GSL1680 ====="
+say "Para cada firmware: ARRASTE O DEDO pelos 4 cantos e pelo centro."
+sleep 5
+N=$(ls $DIR/cand/*.fw | wc -l); i=0
+for fw in $DIR/cand/*.fw; do
+  i=$((i+1)); nome=$(basename "$fw" .fw)
+  cp "$fw" /tmp/fw/silead/gsl1680-ainol-novo7.fw
+  rmmod silead 2>/dev/null; dmesg -c >/dev/null
+  modprobe silead; sleep 2
+  erro=$(dmesg | grep -iE "silead|gsl" | grep -iE "fail|error|-[0-9]+" | head -1)
+  dev=""
+  for e in /sys/class/input/event*; do
+    grep -qi silead "$e/device/name" 2>/dev/null && dev=/dev/input/$(basename "$e")
+  done
+  say ""
+  say ">>> [$i/$N] $nome"
+  if [ -z "$dev" ]; then say "    driver não criou o dispositivo. $erro"; continue; fi
+  say "    TOQUE AGORA ($SEG s)..."
+  timeout "$SEG" evtest "$dev" 2>/dev/null | awk -v n="$nome" '
+    /ABS_MT_POSITION_X|\(ABS_X\)/ && /value/ { v=$NF+0; c++; if(nx==""||v<nx)nx=v; if(xx==""||v>xx)xx=v }
+    /ABS_MT_POSITION_Y|\(ABS_Y\)/ && /value/ { v=$NF+0; if(ny==""||v<ny)ny=v; if(xy==""||v>xy)xy=v }
+    END { if(!c) print "    resultado: NENHUM toque registrado";
+          else printf "    resultado: %d eventos  X=%s..%s  Y=%s..%s\n", c, nx, xx, ny, xy }' | tee -a "$LOG" > "$OUT"
+done
+say ""
+say "===== FIM. Fotografe esta tela. Log: $LOG ====="
+grep -E ">>>|resultado" "$LOG" > "$OUT"
