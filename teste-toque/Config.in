@@ -1,0 +1,8 @@
+config BR2_PACKAGE_TESTE_TOQUE
+	bool "teste-toque (Teste de toque)"
+	depends on BR2_PACKAGE_XORG7
+	select BR2_PACKAGE_XLIB_LIBX11
+	select BR2_PACKAGE_CAIRO
+	help
+	  Mede o erro do toque (bordas, aperto x soltura), desenho com vários dedos e calibra a
+	  correção não linear do driver silead (patch linux/0004). App da loja.

@@ -1,0 +1,107 @@
+# teste-toque — catálogo "en" (texto em português<TAB>tradução). scripts/idioma.py extrair/verificar.
+Não consegui gravar no cartão (/mnt/sd).	Could not write to the card (/mnt/sd).
+Salva no cartão, mas o driver não aceitou (kernel sem o patch?).	Saved to the card, but the driver refused it (kernel without the patch?).
+Teste de toque	Touch test
+Resultado	Result
+Descartar	Discard
+Limpar	Clear
+Trava do aperto	Press lock
+sem trava	no lock
+Salvar	Save
+Desligar	Turn off
+Não consegui salvar a trava.	Could not save the lock.
+Calibração cancelada. Nada foi mudado.	Calibration cancelled. Nothing was changed.
+Conferência pulada. A correção nova está em uso.	Check skipped. The new correction is in use.
+‹ Sair	‹ Exit
+Correção das bordas	Edge correction
+INDISPONÍVEL	UNAVAILABLE
+Este sistema não tem a correção.	This system does not have the correction.
+Atualize o tablet (Configurações → Atualizações).	Update the tablet (Settings → Updates).
+Calibrada em %s · erro %s px	Calibrated on %s · error %s px
+Calibrada em %s	Calibrated on %s
+Calibrada e em uso.	Calibrated and in use.
+✓ LIGADA	✓ ON
+Corrige o ponto do toque perto das bordas e dos cantos.	Fixes the touch point near the edges and corners.
+Calibrar de novo	Calibrate again
+DESLIGADA	OFF
+Desligada por você.	Turned off by you.
+A calibração anterior está guardada: toque em Ligar para usá-la de novo.	The previous calibration is kept: tap Turn on to use it again.
+Ligar	Turn on
+Calibrar	Calibrate
+Ainda não calibrada.	Not calibrated yet.
+Leva cerca de 1 minuto: toque nos alvos e o sistema corrige as bordas.	Takes about 1 minute: tap the targets and the system fixes the edges.
+Calibrar agora	Calibrate now
+Este sistema não tem a trava.	This system does not have the press lock.
+Ajuste personalizado.	Custom setting.
+Ajuste padrão.	Default setting.
+Evita que o toque escorregue perto das bordas: vale o ponto onde você apertou.	Keeps the touch from sliding near the edges: the point where you pressed counts.
+Ajustar	Adjust
+Conferir o toque	Check the touch
+desenhe com um ou mais dedos	draw with one or more fingers
+Detalhes técnicos	Technical details
+Passo %d de 3 · %s	Step %d of 3 · %s
+Conferir	Check
+Toque nos alvos	Tap the targets
+Toque no centro do alvo vermelho  (%d de %d)	Tap the center of the red target  (%d of %d)
+Ficou longe do alvo: toque de novo, bem no centro.	Too far from the target: tap again, right in the center.
+Para sair, segure o dedo na tela por 3 segundos.	To leave, hold your finger on the screen for 3 seconds.
+bom	good
+razoável	fair
+ruim	poor
+Erro médio: %s px	Average error: %s px
+Pior ponto: %s px	Worst point: %s px
+Ao salvar, os pontos amarelos e vermelhos são corrigidos. Depois você confere com 9 toques.	When you save, the yellow and red points are corrected. Then you check with 9 taps.
+Ajustar também a trava do aperto (recomendado)	Also adjust the press lock (recommended)
+Salvar e usar	Save and use
+Antes	Before
+Depois	After
+erro médio do toque	average touch error
+✓ O toque ficou mais preciso. A correção está ligada.	✓ Touch is more precise now. The correction is on.
+O toque piorou. Toque em Desfazer para voltar ao que era antes.	Touch got worse. Tap Undo to go back to how it was.
+O toque ficou parecido com o de antes. A correção está ligada.	Touch is about the same as before. The correction is on.
+Concluir	Done
+Desfazer	Undo
+Borda de cima	Top edge
+Perto de cima	Near the top
+Meio	Middle
+Perto de baixo	Near the bottom
+Borda de baixo	Bottom edge
+Borda esquerda	Left edge
+Perto da esquerda	Near the left
+Perto da direita	Near the right
+Borda direita	Right edge
+‹ Voltar	‹ Back
+Quanto maior o número, mais o toque fica parado no ponto onde você apertou. Use − e + em cada faixa da tela.	The bigger the number, the more the touch stays where you pressed. Use − and + on each band of the screen.
+Voltar ao padrão	Back to default
+(sem o parâmetro: kernel sem o patch 0004)	(no parameter: kernel without patch 0004)
+(sem o parâmetro: kernel sem o patch 0005)	(no parameter: kernel without patch 0005)
+normal (paisagem)	normal (landscape)
+direita (retrato)	right (portrait)
+esquerda (retrato)	left (portrait)
+invertida	inverted
+Correção no driver (grade 7×5, deslocamentos x,y por ponto, em unidades do sensor): %s	Correction in the driver (7×5 grid, x,y offsets per point, in sensor units): %s
+Trava no driver (raio por ponto, unidades do sensor): %s	Lock in the driver (radius per point, sensor units): %s
+Arquivos: %s (%s), %s (%s), %s (%s)	Files: %s (%s), %s (%s), %s (%s)
+existe	exists
+desligado	turned off
+não existe	missing
+padrão	default
+Mapa da última medição: %s (erro e deslize de cada alvo)	Map of the last measurement: %s (error and slide of each target)
+Calibração da tela (libinput): %.3f %.3f %.3f %.3f %.3f %.3f	Screen calibration (libinput): %.3f %.3f %.3f %.3f %.3f %.3f
+Orientação: %s · Toque: %s (faixa %d–%d × %d–%d)	Orientation: %s · Touch: %s (range %d–%d × %d–%d)
+não encontrado	not found
+Linha de comando: toque-correcao estado | aplicar | desligar | trava-padrao	Command line: toque-correcao estado | aplicar | desligar | trava-padrao
+Desenhe com um ou mais dedos	Draw with one or more fingers
+Correção desligada. A calibração ficou guardada.	Correction turned off. The calibration was kept.
+Correção ligada de novo.	Correction turned on again.
+Não consegui ligar a correção.	Could not turn the correction on.
+Trava desligada.	Press lock turned off.
+Trava ligada (ajuste padrão).	Press lock on (default setting).
+Calibração descartada. Nada foi mudado.	Calibration discarded. Nothing was changed.
+Desfeito: voltou ao que era antes da calibração.	Undone: back to how it was before the calibration.
+Trava salva e em uso.	Press lock saved and in use.
+Trava de volta ao ajuste padrão.	Press lock back to the default setting.
+As mudanças da trava não foram salvas.	The press lock changes were not saved.
+Não achei o toque da tela: a calibração não vai funcionar.	Touch screen not found: calibration will not work.
+%d dedo na tela	%d finger on the screen
+%d dedos na tela	%d fingers on the screen

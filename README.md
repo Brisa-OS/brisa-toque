@@ -8,6 +8,7 @@ Faz parte do **[Brisa OS](https://github.com/Brisa-OS/brisa-os)**, sistema Linux
 tablet Ainol Novo 7 (Allwinner A13). O desenvolvimento acontece no `brisa-os`; este repositório é uma cópia
 sincronizada a cada publicação, para quem quer estudar ou reaproveitar só este programa.
 
+
 ## Hardware
 
 O Brisa OS foi feito e testado em **um aparelho específico**. Em outro hardware precisa de adaptação (DTS, U-Boot,

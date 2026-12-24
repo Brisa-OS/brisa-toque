@@ -8,6 +8,7 @@ Part of **[Brisa OS](https://github.com/Brisa-OS/brisa-os)**, a lightweight, tou
 Novo 7 tablet (Allwinner A13). Development happens in `brisa-os`; this repository is a copy synced on every
 release, for those who want to study or reuse just this program. The interface is in Brazilian Portuguese and English.
 
+
 ## Hardware
 
 Brisa OS was built and tested on **one specific device**. Other hardware needs adapting (the DTS, U-Boot, drivers
