@@ -1,56 +1,56 @@
-🇧🇷 Português · [🇺🇸 English](README.en.md)
+🇺🇸 English · [🇧🇷 Português](README.pt-BR.md)
 
 # Brisa Toque
 
-Calibração e teste do touch (GSL1680).
+Touch calibration and testing (GSL1680).
 
-Faz parte do **[Brisa OS](https://github.com/Brisa-OS/brisa-os)**, sistema Linux leve e feito para toque para o
-tablet Ainol Novo 7 (Allwinner A13). O desenvolvimento acontece no `brisa-os`; este repositório é uma cópia
-sincronizada a cada publicação, para quem quer estudar ou reaproveitar só este programa.
+Part of **[Brisa OS](https://github.com/Brisa-OS/brisa-os)**, a lightweight, touch-first Linux system for the Ainol
+Novo 7 tablet (Allwinner A13). Development happens in `brisa-os`; this repository is a copy synced on every
+release, for those who want to study or reuse just this program. The interface is in Brazilian Portuguese and English.
 
 ## Hardware
 
-O Brisa OS foi feito e testado em **um aparelho específico**. Em outro hardware precisa de adaptação (DTS, U-Boot,
-drivers e calibração do touch são deste tablet), mas a interface, a loja e os apps independem dele: veja
-[quais tablets têm mais chance](https://github.com/Brisa-OS/brisa-os/blob/main/docs/15-compatibilidade.md) e
-[como portar](https://github.com/Brisa-OS/brisa-os/blob/main/docs/16-portar-para-outra-placa.md).
+Brisa OS was built and tested on **one specific device**. Other hardware needs adapting (the DTS, U-Boot, drivers
+and touch calibration are this tablet's), but the interface, the store and the apps do not depend on it: see
+[which tablets are most likely to work](https://github.com/Brisa-OS/brisa-os/blob/main/docs/en/compatibility.md) and
+[how to port it](https://github.com/Brisa-OS/brisa-os/blob/main/docs/en/porting.md).
 
-| Item | Peça |
+| Item | Part |
 |---|---|
-| Tablet | **Ainol Novo 7 Rainbow** (7"), placa-mãe genérica **SC3076N_V02** (revisão V02, 2012; usada por várias marcas) |
-| SoC | **Allwinner A13** (sun5i): 1 núcleo **ARM Cortex-A8** a 1 GHz, GPU **Mali-400 MP1** (Mesa/lima) |
+| Tablet | **Ainol Novo 7 Rainbow** (7"), generic **SC3076N_V02** mainboard (revision V02, 2012; used by several brands) |
+| SoC | **Allwinner A13** (sun5i): single **ARM Cortex-A8** core at 1 GHz, **Mali-400 MP1** GPU (Mesa/lima) |
 | PMIC | X-Powers **AXP209** |
-| RAM | **512 MB** DDR3 (2× SK Hynix H5TQ2G83EFR, barramento de 16 bits) |
-| Armazenamento | NAND **Hynix H27UBG8T2BTR** de 4 GB (MLC, usada em modo SLC = ~2 GB) + microSD |
-| Tela | LCD RGB de 7", **800×480**, backlight de LEDs |
-| Touch | capacitivo, sensor LT70020A1 com controlador **Silead GSL1680** (I2C) |
-| Wi-Fi | **Realtek RTL8188EUS** (USB, 802.11n; trocado pelo autor, driver `rtl8xxxu`). Original: MediaTek MT7601U |
-| Bateria | 3,7 V, 2300 mAh |
-| Botões | Liga, Volume −/+, Home (LRADC) |
-| Conectores | micro-USB OTG (também usado no modo FEL para gravação), microSD, carregador DC, fone |
+| RAM | **512 MB** DDR3 (2× SK Hynix H5TQ2G83EFR, 16-bit bus) |
+| Storage | 4 GB **Hynix H27UBG8T2BTR** NAND (MLC, used in SLC mode = ~2 GB) + microSD |
+| Display | 7" RGB LCD, **800×480**, LED backlight |
+| Touch | capacitive, LT70020A1 sensor with a **Silead GSL1680** controller (I2C) |
+| Wi-Fi | **Realtek RTL8188EUS** (USB, 802.11n; swapped in by the author, `rtl8xxxu` driver). Original: MediaTek MT7601U |
+| Battery | 3.7 V, 2300 mAh |
+| Buttons | Power, Volume −/+, Home (LRADC) |
+| Ports | micro-USB OTG (also used in FEL mode for flashing), microSD, DC charger, headphones |
 
-Detalhes, fotos da placa e o diário da engenharia reversa: [`docs/01-hardware.md`](https://github.com/Brisa-OS/brisa-os/blob/main/docs/01-hardware.md).
+Details, board photos and the reverse-engineering diary (in Portuguese): [`docs/01-hardware.md`](https://github.com/Brisa-OS/brisa-os/blob/main/docs/01-hardware.md).
 
-## Conteúdo
+## Contents
 
-- `src/`: código-fonte (C + cairo + Xlib, usando a biblioteca comum [brisa-base](https://github.com/Brisa-OS/brisa-base));
-- `Config.in` e `*.mk`: pacote do Buildroot (BR2_EXTERNAL do `brisa-os`);
-- `raiz/` (quando existe): scripts que vão para o sistema com o mesmo caminho (ex.: `raiz/usr/bin/...`).
+- `src/`: source code (C + cairo + Xlib, using the shared library [brisa-base](https://github.com/Brisa-OS/brisa-base));
+- `Config.in` and `*.mk`: Buildroot package (BR2_EXTERNAL of `brisa-os`);
+- `raiz/` (when present): scripts installed into the system at the same path (e.g. `raiz/usr/bin/...`).
 
-## Compilar
+## Build
 
-Dentro do `brisa-os`, o programa é compilado pelo `scripts/03-build-linux.sh`. Fora dele, num Linux com X11:
+Inside `brisa-os`, the program is built by `scripts/03-build-linux.sh`. Standalone, on a Linux machine with X11:
 
 ```bash
-gcc -O2 -I<caminho do brisa-base> src/*.c $(pkg-config --cflags --libs cairo x11) -lm
+gcc -O2 -I<path to brisa-base> src/*.c $(pkg-config --cflags --libs cairo x11) -lm
 ```
 
-## Autores
+## Authors
 
-Criado em parceria por **Alan Grossi** e **Claude** (Anthropic), em 2026: o Alan define o produto, monta e testa o
-hardware e aprova cada versão; o Claude, pelo Claude Code, escreve o código, os scripts de build e a documentação.
-Os commits levam os dois nomes.
+Created together by **Alan Grossi** and **Claude** (Anthropic) in 2026: Alan defines the product, builds and tests
+the hardware and approves every release; Claude, through Claude Code, writes the code, the build scripts and the
+documentation. Commits carry both names.
 
-## Licença
+## License
 
 GPL-3.0.

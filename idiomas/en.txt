@@ -1,0 +1,19 @@
+# calibra-toque — catálogo inglês (texto em português<TAB>tradução).
+Calibrar o toque	Calibrate touch
+Você vai tocar no centro de 9 alvos.	You will touch the center of 9 targets.
+A calibração atual continua valendo até você tocar em Salvar.	The current calibration stays until you tap Save.
+Sem nenhum toque por %d s, fecha sozinho sem mudar nada.	With no touch for %d s, it closes without changing anything.
+Começar	Start
+Cancelar	Cancel
+Refazer	Redo
+Salvar	Save
+Toque no centro do alvo (%d de %d)	Touch the center of the target (%d of %d)
+Sem toque por %d s, cancela sozinho.	With no touch for %d s, it cancels.
+Toques imprecisos	Inaccurate touches
+Erro médio %s px, maior %s px (alvo %d).	Average error %s px, largest %s px (target %d).
+A calibração anterior continua valendo. Nada foi gravado.	The previous calibration is still in use. Nothing was saved.
+O toque está certo?	Is the touch right?
+Toque em alguns pontos: a marca deve aparecer sob o dedo.	Touch a few spots: the mark should appear under your finger.
+Sem resposta, volta à calibração anterior em %d s.	Without an answer, it goes back to the previous calibration in %d s.
+Calibração salva	Calibration saved
+Erro médio %s px.	Average error %s px.
