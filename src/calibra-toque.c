@@ -179,28 +179,37 @@ static void publica(int final) {
 static double bw, bh = 64;
 static void botao(double x, double y, double lw, const char *rot_, const char *cor, int id) {
     if (apertada == id) { est_cor(cr, "#000000", 0.25); est_ret(cr, x - 4, y - 4, lw + 8, bh + 8, 14); cairo_fill(cr); }
-    est_botao(cr, x, y, lw, bh, rot_, cor, 20); zona(x, y, lw, bh, id);
+    if (EST_98) est_botao(cr, x, y, lw, bh, rot_, cor, 20);
+    else { est_botao(cr, x, y, lw, bh, "", cor, 20); est_cor(cr, "#ffffff", 1); est_rotulo(cr, rot_, x + lw / 2, y + bh / 2 + 20 * 0.36, lw - 10, 20, 1, 1); }   /* F6: abrevia */
+    zona(x, y, lw, bh, id);
 }
 /* n botões lado a lado, centralizados em y */
+static double ext, ult;   /* F6: altura extra dos parágrafos quebrados (empurra o resto) e o fim do último texto */
 static void botoes(double y, int n, const int *ids, const char **rots, const char **cores) {
+    if (y < ult + 24) y = ult + 24;   /* F6: os botões descem se o texto cresceu */
+    if (y + bh > H - 8) y = H - 8 - bh;
     double gap = 16; bw = (W - 40 - gap * (n - 1)) / n; if (bw > 220) bw = 220;
     double x0 = (W - (n * bw + (n - 1) * gap)) / 2;
     for (int i = 0; i < n; i++) botao(x0 + i * (bw + gap), y, bw, rots[i], cores[i], ids[i]);
 }
+/* uma linha centrada; se não couber, quebra (até 4 linhas) e empurra as de baixo */
 static void linha(const char *s, double y, double tam, int negrito, const char *cor) {
-    est_cor(cr, cor, 1); est_texto(cr, s, W / 2.0, y, tam, negrito, 1, W - 40);
+    est_cor(cr, cor, 1); y += ext;
+    if (est_mede(cr, s, tam, negrito) <= W - 40) est_rotulo(cr, s, W / 2.0, y, W - 40, tam, negrito, 1);
+    else { double h = est_texto_caixa(cr, s, 20, y - tam * EST_FONTE * 0.95, W - 40, tam, negrito, 4, 1); ext += h - est_entrelinha(tam); y += h - est_entrelinha(tam); }
+    if (y + tam * EST_FONTE * 0.3 > ult) ult = y + tam * EST_FONTE * 0.3;
 }
 static void desenha(void) {
     cairo_push_group(cr); est_fundo(cr, W, H); zonas_limpa();
-    char b[200];
+    char b[200]; double k = EST_FONTE > 1 ? EST_FONTE : 1; ext = 0; ult = 0;
     switch (fase) {
     case INICIO: {
         double y = H * 0.22;
         linha(_("Calibrar o toque"), y, 26, 1, T.texto);
-        linha(_("Você vai tocar no centro de 9 alvos."), y + 44, 16, 0, T.texto);
-        linha(_("A calibração atual continua valendo até você tocar em Salvar."), y + 72, 14, 0, T.texto2);
+        linha(_("Você vai tocar no centro de 9 alvos."), y + 44 * k, 16, 0, T.texto);
+        linha(_("A calibração atual continua valendo até você tocar em Salvar."), y + 72 * k, 14, 0, T.texto2);
         snprintf(b, sizeof b, _("Sem nenhum toque por %d s, fecha sozinho sem mudar nada."), espera_s);
-        linha(b, y + 98, 14, 0, T.texto2);
+        linha(b, y + 98 * k, 14, 0, T.texto2);
         int ids[] = {Z_COMECAR, Z_CANCELAR}; const char *r[] = {_("Começar"), _("Cancelar")}, *c[] = {T.destaque, T.perigo};
         botoes(H * 0.62, 2, ids, r, c);
         break; }
@@ -212,24 +221,24 @@ static void desenha(void) {
         snprintf(b, sizeof b, _("Toque no centro do alvo (%d de %d)"), alvo_i + 1, N);
         linha(b, H * 0.30, 18, 1, T.texto);
         snprintf(b, sizeof b, _("Sem toque por %d s, cancela sozinho."), espera_s);
-        linha(b, H * 0.30 + 28, 13, 0, T.texto2);
-        bw = 220; botao((W - bw) / 2, H * 0.70, bw, _("Cancelar"), T.perigo, Z_CANCELAR);
+        linha(b, H * 0.30 + 28 * k, 13, 0, T.texto2);
+        bw = 220; botao((W - bw) / 2, H * 0.70 > ult + 24 ? H * 0.70 : ult + 24, bw, _("Cancelar"), T.perigo, Z_CANCELAR);
         break; }
     case RUIM: {
         double y = H * 0.22;
         linha(_("Toques imprecisos"), y, 26, 1, T.perigo);
         snprintf(b, sizeof b, _("Erro médio %s px, maior %s px (alvo %d)."), idioma_dec(media, 0), idioma_dec(maximo, 0), pior + 1);
-        linha(b, y + 44, 16, 0, T.texto);
-        linha(_("A calibração anterior continua valendo. Nada foi gravado."), y + 72, 14, 0, T.texto2);
+        linha(b, y + 44 * k, 16, 0, T.texto);
+        linha(_("A calibração anterior continua valendo. Nada foi gravado."), y + 72 * k, 14, 0, T.texto2);
         int ids[] = {Z_REFAZER, Z_CANCELAR}; const char *r[] = {_("Refazer"), _("Cancelar")}, *c[] = {T.destaque, T.perigo};
         botoes(H * 0.62, 2, ids, r, c);
         break; }
     case CONFIRMA: {
         double y = H * 0.20;
         linha(_("O toque está certo?"), y, 26, 1, T.texto);
-        linha(_("Toque em alguns pontos: a marca deve aparecer sob o dedo."), y + 44, 15, 0, T.texto);
+        linha(_("Toque em alguns pontos: a marca deve aparecer sob o dedo."), y + 44 * k, 15, 0, T.texto);
         snprintf(b, sizeof b, _("Sem resposta, volta à calibração anterior em %d s."), restam);
-        linha(b, y + 72, 15, 1, T.perigo);
+        linha(b, y + 72 * k, 15, 1, T.perigo);
         for (int i = 0; i < nmarcas; i++) {
             est_cor(cr, T.destaque, 1); cairo_set_line_width(cr, 2);
             cairo_move_to(cr, marcas_x[i] - 12, marcas_y[i]); cairo_line_to(cr, marcas_x[i] + 12, marcas_y[i]);
@@ -242,10 +251,10 @@ static void desenha(void) {
     case SALVO:
         linha(_("Calibração salva"), H * 0.42, 26, 1, T.ok);
         snprintf(b, sizeof b, _("Erro médio %s px."), idioma_dec(media, 1));
-        linha(b, H * 0.42 + 40, 16, 0, T.texto);
+        linha(b, H * 0.42 + 40 * k, 16, 0, T.texto);
         break;
     }
-    cairo_pop_group_to_source(cr); cairo_paint(cr); cairo_surface_flush(sup); XFlush(d);
+    cairo_pop_group_to_source(cr); cairo_paint(cr); cairo_surface_flush(sup); if (d) XFlush(d);
     publica(0);
 }
 
@@ -524,6 +533,15 @@ int main(int argc, char **argv) {
     if ((e = getenv("CALIBRA_LOG")) && *e) snprintf(logp, sizeof logp, "%s", e);
     else snprintf(logp, sizeof logp, "%s", access("/mnt/sd/logs", F_OK) == 0 ? "/mnt/sd/logs/calibracao.txt" : "/tmp/calibracao.txt");
 
+    EST_TEXTO_RESPONSIVO = 1;   /* F6: est_texto com limite abrevia em vez de encolher até 8 px */
+    if (getenv("CALIBRADOR_PNG")) {   /* F6 (24/12): prévia sem X. CALIBRADOR_TELA = 0 início, 1 alvos, 2 ruim, 3 confirma, 4 salvo */
+        tema_carrega(); idioma_inicia("calibra-toque");
+        W = getenv("CALIBRADOR_W") ? atoi(getenv("CALIBRADOR_W")) : 800; H = getenv("CALIBRADOR_H") ? atoi(getenv("CALIBRADOR_H")) : 480;
+        int t = getenv("CALIBRADOR_TELA") ? atoi(getenv("CALIBRADOR_TELA")) : 0; fase = t >= 0 && t <= 4 ? t : 0;
+        alvo_i = 4; media = 18.4; maximo = 41; pior = 6; restam = 12; nmarcas = 2; marcas_x[0] = W / 3; marcas_y[0] = H / 3; marcas_x[1] = W * 2 / 3; marcas_y[1] = H * 3 / 4;
+        sup = cairo_image_surface_create(CAIRO_FORMAT_RGB24, W, H); cr = cairo_create(sup);
+        desenha(); cairo_surface_write_to_png(sup, getenv("CALIBRADOR_PNG")); return 0;
+    }
     /* instância única e sem o alternador por baixo (ele segurava o toque: o calibrador não registrava, 28/11) */
     if (system("[ $(pidof calibra-toque | wc -w) -gt 1 ]") == 0) return 0;
     if (!(d = XOpenDisplay(NULL))) { fprintf(stderr, "calibra-toque: sem DISPLAY\n"); return 2; }
